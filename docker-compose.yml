@@ -1,0 +1,19 @@
+services:
+  blockchain:
+    image: node:18-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npx hardhat node
+    ports:
+      - "8545:8545"
+
+  deployer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - blockchain
+    volumes:
+      - .:/app
+    command: sh ./docker/entrypoint.sh
